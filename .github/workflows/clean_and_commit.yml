@@ -21,19 +21,7 @@ jobs:
         with:
           lfs: false
 
-      - name: Run sanitizer List 1
-        run: |
-          cd list1/
-          chmod +x sanitize_and_commit.sh
-          ./sanitize_and_commit.sh
-
-      - name: Run sanitizer List 2
-        run: |
-          cd list2/
-          chmod +x sanitize_and_commit.sh
-          ./sanitize_and_commit.sh
-
-      - name: Run sanitizer (root)
+      - name: Run sanitizer
         run: |
           chmod +x sanitize_and_commit.sh
           ./sanitize_and_commit.sh
@@ -44,11 +32,11 @@ jobs:
           ./build_allowlist.sh
 
 
-      - name: Remove intermediate list files
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm -f list1/blocklist.txt list2/blocklist.txt
-          git commit -m "Remove intermediate list files (already merged into root blocklist)" || echo "No changes to commit"
-          git push
+      #- name: Remove intermediate list files
+      #  run: |
+      #    git config --global user.name "github-actions[bot]"
+      #    git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      #    git rm -f list1/blocklist.txt list2/blocklist.txt
+      #    git commit -m "Remove intermediate list files (already merged into root blocklist)" || echo "No changes to commit"
+      #    git push
 
