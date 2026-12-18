@@ -76,7 +76,9 @@ sort -u "$temp_domains" > "$output_static"
 
 count=$(wc -l < "$output_static")
 echo -e "${GREEN}Blocklist update complete: $count domains written.${NC}"
-echo -e "${GREEN}Static Pi-hole URL output available at: ${output_static}${NC}"
+#echo -e "${GREEN}Static Pi-hole URL output available at: ${output_static}${NC}"
+split -n 2 --numeric-suffixes=1 -a 1 --additional-suffix=.lst "${output_static}" blocklist_
+rm "${output_static}"
 
 # ────────────────────────────────────────────────────────────────
 # 🚀 Auto Commit (optional for GitHub Actions)
@@ -86,7 +88,7 @@ if [[ -n "$GITHUB_ACTIONS" ]]; then
   git config --global user.email "bot@example.com"
   git config --global user.name "Blocklist Bot"
 
-  git add "$output_static"
+  git add "blocklist_*"
 
   if git diff --cached --quiet; then
     echo -e "${YELLOW}No changes to commit.${NC}"
