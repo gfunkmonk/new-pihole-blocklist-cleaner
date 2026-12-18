@@ -77,7 +77,7 @@ sort -u "$temp_domains" > "$output_static"
 count=$(wc -l < "$output_static")
 echo -e "${GREEN}Blocklist update complete: $count domains written.${NC}"
 #echo -e "${GREEN}Static Pi-hole URL output available at: ${output_static}${NC}"
-split -n 2 --numeric-suffixes=1 -a 1 --additional-suffix=.lst "${output_static}" blocklist_
+split -n 3 --numeric-suffixes=1 -a 1 --additional-suffix=.lst "${output_static}" blocklist_
 rm "${output_static}"
 
 # ────────────────────────────────────────────────────────────────
