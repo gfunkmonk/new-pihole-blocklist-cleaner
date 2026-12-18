@@ -17,7 +17,7 @@ NC='\033[0m' # No Color
 workspace="${GITHUB_WORKSPACE:-$(pwd)}"
 input_file="$workspace/allowlists.txt"
 date_str=$(date -u +'%Y-%m-%d')
-output_static="$workspace/allowlist.txt"
+output_static="$workspace/allowlist.lst"
 
 echo -e "${BLUE}Starting Pi-hole allowlist update at $(date -u)${NC}"
 echo -e "${BLUE}Reading allowlist URLs from ${input_file}${NC}"
